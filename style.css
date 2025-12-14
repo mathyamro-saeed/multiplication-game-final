@@ -1,0 +1,103 @@
+/* =============================
+   ثيم داكن يشبه الصورة – Rubik Medium + زر كتم
+   ============================= */
+:root {
+  --bg: #0b1223;
+  --bg2: #0f1830;
+  --grid-line: rgba(255,255,255,0.06);
+  --card: #121a33;
+  --card-border: rgba(255,255,255,0.08);
+  --text: #eaf2ff;
+  --muted: #b9c4e6;
+  --accent: #7c3aed;
+  --accent2: #22d3ee;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Rubik', Tahoma, system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  background: linear-gradient(160deg, var(--bg), var(--bg2));
+  color: var(--text);
+}
+
+/* خلفية شبكة */
+.bg-grid { position: fixed; inset: 0; background-image:
+  linear-gradient(var(--grid-line) 1px, transparent 1px),
+  linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px; pointer-events: none; }
+
+/* زر الكتم */
+.mute-btn {
+  position: fixed; right: 12px; top: 12px; z-index: 1100;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 12px; padding: 8px 10px; cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+}
+
+.hero { padding: 24px 16px 8px; display: grid; justify-items: center; }
+.hero-card {
+  width: min(520px, 92vw);
+  background: radial-gradient(120% 140% at 10% 10%, #1a2450 0%, var(--card) 60%);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 20px 16px; text-align: center;
+}
+.hero-icon { width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; margin: 8px auto 12px; font-size: 34px; color: #fff; background: linear-gradient(135deg, #9b5cf6, #6f9cf9); box-shadow: 0 12px 28px rgba(124,58,237,0.35); }
+.hero-title { margin: 6px 0 4px 0; font-size: 2rem; letter-spacing: .3px; }
+.hero-sub { margin: 0 0 16px 0; color: var(--muted); }
+
+.hero-meta { background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px; margin: 6px 0 16px; }
+.meta-label { color: var(--muted); font-size: .95rem; margin-bottom: 6px; }
+.meta-value { font-weight: 700; }
+
+.cta { display: inline-block; width: 100%; border: none; color: white; font-size: 1.1rem; padding: 12px 16px; border-radius: 14px; cursor: pointer; background: linear-gradient(90deg, #8a5cf6, #4fd1f9); box-shadow: 0 10px 24px rgba(79,209,249,0.35), 0 6px 16px rgba(138,92,246,0.35); transition: transform .1s ease; }
+.cta:hover { transform: translateY(-2px); }
+
+.top-info { display: grid; gap: 4px; justify-items: center; margin-top: 12px; color: var(--muted); }
+
+.grid-section { padding: 18px 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto 20px auto; }
+
+.student-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0f1830; border: 1px solid var(--card-border); border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); padding: 14px 10px; min-height: 100px; color: var(--text); cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+.student-card:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 36px rgba(0,0,0,0.55); }
+.student-card .number { font-weight: 700; font-size: 1.3rem; }
+.student-card .status-icon { position: absolute; left: 10px; top: 10px; font-size: 1.1rem; }
+.student-card.completed { background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.06)); border-color: rgba(34,197,94,0.35); }
+.student-card.completed .status-icon { color: var(--success); }
+
+/* المودال */
+.modal { position: fixed; inset: 0; background: rgba(6,10,20,0.65); display: grid; place-items: center; padding: 12px; z-index: 1000; }
+.modal.hidden { display: none; }
+.modal-content { width: min(720px, 96vw); background: var(--card); color: var(--text); border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+.modal-header { background: linear-gradient(90deg, #1b2350, #151e3d); color: #cde3ff; padding: 14px 16px; }
+.modal-header h3 { margin: 0 0 6px 0; }
+.score, .progress { font-weight: 700; }
+
+.question-area { padding: 16px; }
+.question { font-size: 2rem; text-align: center; margin-bottom: 14px; }
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.choice-btn { background: #101a35; border: 1px solid var(--card-border); color: var(--text); border-radius: 14px; padding: 12px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,0.4); transition: transform .12s ease, background .15s ease, border-color .15s ease; }
+.choice-btn:hover { transform: translateY(-2px); }
+.choice-btn.correct { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.5); }
+.choice-btn.wrong { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); }
+
+.feedback { text-align: center; font-weight: 700; padding: 10px 16px 18px 16px; }
+
+.close-btn { position: absolute; right: 10px; top: 10px; border: none; background: transparent; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+/* عناصر مخفية */
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .hero-title { font-size: 1.7rem; }
+  .question { font-size: 1.6rem; }
+  .choice-btn { font-size: 1.05rem; }
+}
